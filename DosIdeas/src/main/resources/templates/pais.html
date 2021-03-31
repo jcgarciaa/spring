@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+	<link rel="stylesheet" href="/css/pais.css" th:href="@{/css/pais.css}">
+	<title>Países</title>
+</head>
+<body>
+	<div class="container">
+		<div class="row">
+			<div class="col-md">
+				<h1>Países</h1>
+			</div>
+		</div>
+		<hr/>
+		<div class="row">
+			<div class="col-md">
+				<span class="row justify-content-between">
+					<span class="col"><h4>Resultados</h4></span>
+					<span class="col text-right">
+						Mostrar
+						<select id="comboMostrar">
+							<option th:each="i : ${#numbers.sequence(10, 100, 10)}" value="10" th:value="${i}" th:text="${i}" th:selected="${i == pagina.size} ? true : false">10</option>
+						</select>
+					</span>
+				</span>
+				<table id="tpaises" class="table table-sm table-hover">
+					<thead class="thead-light">
+					<tr>
+						<th>ID</th>
+						<th>Nombre</th>
+					</tr>
+					</thead>
+					<tbody>
+					<th:block th:each="pais : ${pagina}">
+						<tr>
+							<td th:text="${pais.id}">AR</td>
+							<td th:text="${pais.nombre}">Argentina</td>
+						</tr>
+					</th:block>
+					</tbody>
+				</table>
+				<nav aria-label="Resultados">
+					<ul class="pagination justify-content-center">
+						<li class="page-item" th:class="${pagina.first} ? 'page-item disabled' : 'page-item'">
+							<a class="page-link" href="#" th:href="@{/paises(page=${actual}-1, size=${pagina.size})}" aria-label="Anterior"><span aria-hidden="true">&laquo;</span></a>
+						</li>
+						<th:block th:each="i : ${#numbers.sequence(1, pagina.totalPages)}">
+							<li class="page-item active" th:if="${i == actual}">
+								<span class="page-link" th:text="${i}">1</span>
+							</li>
+							<li class="page-item" th:unless="${i == actual}">
+								<a class="page-link" href="#" th:href="@{/paises(page=${i}, size=${pagina.size})}" th:text="${i}">2</a>
+							</li>
+						</th:block>
+						<li class="page-item" th:class="${pagina.last} ? 'page-item disabled' : 'page-item'">
+							<a class="page-link" href="#" th:href="@{/paises(page=${actual}+1, size=${pagina.size})}" aria-label="Siguiente"><span aria-hidden="true">&raquo;</span></a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</div>
+
+	<!-- Lib JS -->
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+	<!-- App JS -->
+	<script src="/js/pais.js" th:src="@{/js/pais.js}"></script>
+</body>
+</html>
